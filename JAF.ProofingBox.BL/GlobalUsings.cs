@@ -1,0 +1,9 @@
+﻿global using JAF.ProofingBox.PL.Entities;
+global using JAF.ProofingBox.PL.Data;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.Extensions.Logging;
+global using System.Linq.Expressions;
+global using Microsoft.EntityFrameworkCore.Storage;
+global using JAF.ProofingBox.BL.Models;
+global using System.Security.Cryptography;
+global using System.Text;
