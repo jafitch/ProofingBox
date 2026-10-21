@@ -43,7 +43,7 @@
             entity.Description = "Test1";
 
             int result = dc.SaveChanges();
-            Assert.IsGreaterThan(0, result);
+            Assert.IsTrue(result > 0);
         }
         [TestMethod]
         public void DeleteTest()
@@ -52,7 +52,7 @@
             {
                 Id = Guid.NewGuid(),
                 Description = $"Delete test {Guid.NewGuid()}",
-                
+
             };
 
             dc.tblTags.Add(entity);
@@ -61,7 +61,7 @@
             dc.tblTags.Remove(entity);
             int result = dc.SaveChanges();
 
-            Assert.IsGreaterThan(0, result);
+            Assert.IsTrue(result > 0);
         }
     }
 }

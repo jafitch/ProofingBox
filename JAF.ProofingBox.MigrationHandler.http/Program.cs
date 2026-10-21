@@ -3,10 +3,10 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ProofingBoxEntities>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("ProofingBoxConnection"),
-    builder =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("ProofingBoxConnection"),
+    npgsqlBuilder =>
     {
-        builder.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null);
+        npgsqlBuilder.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null);
     })
 );
 builder.Services.AddControllers();

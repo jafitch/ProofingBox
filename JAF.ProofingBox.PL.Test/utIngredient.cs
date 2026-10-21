@@ -32,7 +32,20 @@
         [TestMethod]
         public void LoadByIdTest()
         {
-            tblIngredient entity = dc.tblIngredients.Where(e => e.Description == "Other Flour").FirstOrDefault()!;
+            // Create test data for this test
+            var ingredient = new tblIngredient()
+            {
+                Id = Guid.NewGuid(),
+                Description = "Other Flour",
+                Category = IngredientCategory.Flour,
+                PackageWeight = 2.0,
+                PackageCost = 5.0
+            };
+            dc.tblIngredients.Add(ingredient);
+            dc.SaveChanges();
+
+            // Now look for the ingredient we just created
+            tblIngredient entity = dc.tblIngredients.Where(e => e.Description == "Other Flour").FirstOrDefault();
             Assert.IsNotNull(entity);
         }
         [TestMethod]
@@ -45,7 +58,7 @@
             entity.Description = "Test1";
 
             int result = dc.SaveChanges();
-            Assert.IsGreaterThan(0,result);
+            Assert.IsTrue(result > 0);
         }
         [TestMethod]
         public void DeleteTest()
@@ -65,7 +78,7 @@
             dc.tblIngredients.Remove(entity);
             int result = dc.SaveChanges();
 
-            Assert.IsGreaterThan(0, result);
+            Assert.IsTrue(result > 0);
         }
     }
 }

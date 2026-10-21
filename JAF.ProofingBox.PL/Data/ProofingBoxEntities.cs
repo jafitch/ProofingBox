@@ -1,13 +1,12 @@
 ﻿using JAF.ProofingBox.Domain;
 using JAF.ProofingBox.PL.Entities;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using System.Security.Cryptography;
 namespace JAF.ProofingBox.PL.Data
 {
-    public class ProofingBoxEntities : IdentityDbContext<ApplicationUser>
+    public class ProofingBoxEntities : DbContext
     {
         Guid[] recipeId = new Guid[2];
         Guid[] ingredientId = new Guid[2];
@@ -15,7 +14,11 @@ namespace JAF.ProofingBox.PL.Data
         Guid[] recipeInstruction = new Guid[3];
         Guid[] tagId = new Guid[2];
         Guid[] recipeTagId = new Guid[2];
+        Guid[] userId = new Guid[3];
+        Guid[] userDataId = new Guid[3];
 
+        public virtual DbSet<tblUser> tblUsers { get; set; }
+        public virtual DbSet<tblUserData> tblUserDatas { get; set; }
         public virtual DbSet<tblRecipe> tblRecipes { get; set; }
 
         public virtual DbSet<tblIngredient> tblIngredients { get; set; }
@@ -46,13 +49,15 @@ namespace JAF.ProofingBox.PL.Data
 
             base.OnModelCreating(modelBuilder);
 
+            CreateUsers(modelBuilder);
+            CreateUserDatas(modelBuilder);
             CreateRecipes(modelBuilder);
             CreateIngredients(modelBuilder);
             CreateRecipeInstructions(modelBuilder);
             CreateRecipeIngredients(modelBuilder);
             CreateTags(modelBuilder);
             CreateRecipeTags(modelBuilder);
-            CreateDefaultUser(modelBuilder);
+            
             modelBuilder.Entity<tblRecipeIngredient>()
                 .HasKey(ri => new { ri.RecipeId, ri.IngredientId });
             modelBuilder.Entity<tblRecipeIngredient>()
@@ -79,6 +84,89 @@ namespace JAF.ProofingBox.PL.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
         }
+
+        private void CreateUserDatas(ModelBuilder modelBuilder)
+        {
+            for (int i = 0; i < userDataId.Length; i++)
+                userDataId[i] = Guid.NewGuid();
+            modelBuilder.Entity<tblUserData>(entity =>
+            {
+                entity.HasKey(e => e.Id).HasName("PK_tblUserData_Id");
+                entity.ToTable("tblUserData");
+                entity.Property(e => e.Id).ValueGeneratedNever();
+                entity.Property(e => e.FirstName)
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.LastName)
+                    .IsRequired()
+                    .HasMaxLength(250)
+                    .IsUnicode(false);
+                entity.Property(e => e.Address)
+                    .HasMaxLength(250)
+                    .IsUnicode(false);
+                entity.Property(e => e.City)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.State)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.ZipCode)
+                    .HasMaxLength(20)
+                    .IsUnicode(false);
+                entity.Property(e => e.Phone)
+                    .HasMaxLength(20)
+                    .IsUnicode(false);
+                entity.Property(e => e.Email)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.HasOne(d => d.User)
+                    .WithMany(p => p.UserData)
+                    .HasForeignKey(d => d.UserId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_tblUserData_tblUser_UserId");
+            });
+            List<tblUserData> UserData = new List<tblUserData>
+            {
+                new tblUserData {Id = userDataId[0], UserId = userId[0], FirstName = "Jeffrey", LastName = "Fitch", Address = "641 Fern St", City = "Kaukauna", State = "WI", ZipCode = "54130", Phone = "319-651-3521", Email = "jeffrey.a.fitch@gmail.com" },
+                new tblUserData {Id = userDataId[1], UserId = userId[1], FirstName = "Other", LastName = "Other", Address = "Other", City = "Other", State = "Other", ZipCode = "Other", Phone = "Other", Email = "other@aol.com" },
+                new tblUserData {Id = userDataId[2], UserId = userId[2], FirstName = "Admin", LastName = "User", Address = "123 Main St", City = "Anytown", State = "CA", ZipCode = "12345", Phone = "555-555-5555", Email = "admin@aol.com" }
+            };
+        }
+
+        private void CreateUsers(ModelBuilder modelBuilder)
+        {
+            for (int i = 0; i < userId.Length; i++)
+                userId[i] = Guid.NewGuid();
+            modelBuilder.Entity<tblUser>(entity =>
+            {
+                entity.HasKey(e => e.Id).HasName("PK_tblUser_Id");
+                entity.ToTable("tblUser");
+                entity.Property(e => e.Id).ValueGeneratedNever();
+                entity.Property(e => e.UserName)
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.Password)
+                    .IsRequired()
+                    .HasMaxLength(250)
+                    .IsUnicode(false);
+            });
+            modelBuilder.Entity<tblUser>().HasData(
+                new tblUser { Id = userId[0], UserName = "jfitch", Password = GetHash("pudding") },
+                new tblUser { Id = userId[1], UserName = "Other", Password = GetHash("other") },
+                new tblUser { Id = userId[2], UserName = "admin", Password = GetHash("admin") }
+            );
+        }
+
+        private static string GetHash(string Password)
+        {
+            var hasher = SHA1.Create();
+            var hashbytes = System.Text.Encoding.UTF8.GetBytes(Password);
+            return Convert.ToBase64String(hasher.ComputeHash(hashbytes));
+
+        }
+
         private void CreateRecipes(ModelBuilder modelBuilder)
         {
             for (int i = 0; i < recipeId.Length; i++)
@@ -104,29 +192,7 @@ namespace JAF.ProofingBox.PL.Data
             };
             modelBuilder.Entity<tblRecipe>().HasData(Recipes);
         }
-        private void CreateDefaultUser(ModelBuilder modelBuilder)
-        {
-            var hasher = new PasswordHasher<ApplicationUser>();
-
-            // 1. Create the user object with a hardcoded string ID
-            var demoUser = new ApplicationUser
-            {
-                Id = "a1b2c3d4-e5f6-7890-1234-56789abcdef0",
-                UserName = "baker@proofingbox.com",
-                NormalizedUserName = "BAKER@PROOFINGBOX.COM", // Identity requires normalized fields
-                Email = "baker@proofingbox.com",
-                NormalizedEmail = "BAKER@PROOFINGBOX.COM",
-                EmailConfirmed = true,
-                FirstName = "Demo",
-                LastName = "User"
-            };
-
-            // 2. Hash the password
-            demoUser.PasswordHash = hasher.HashPassword(demoUser, "Sourdough123!");
-
-            // 3. Seed it to the database
-            modelBuilder.Entity<ApplicationUser>().HasData(demoUser);
-        }
+        
         private void CreateIngredients(ModelBuilder modelBuilder)
         {
             for (int i = 0; i < ingredientId.Length; i++)

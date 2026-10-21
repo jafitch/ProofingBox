@@ -63,7 +63,7 @@
             entity.Instruction = "test";
 
             int result = dc.SaveChanges();
-            Assert.IsGreaterThan(0, result);
+            Assert.IsTrue(result > 0);
         }
         [TestMethod]
         public void DeleteTest()
@@ -95,7 +95,7 @@
             dc.tblRecipeInstructions.Remove(entity);
             int result = dc.SaveChanges();
 
-            Assert.IsGreaterThan(0, result);
+            Assert.IsTrue(result > 0);
         }
     }
 }
