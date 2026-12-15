@@ -16,7 +16,7 @@
                 .AddJsonFile("appsettings.json");
             configuration = builder.Build();
             options = new DbContextOptionsBuilder<ProofingBoxEntities>()
-                .UseNpgsql(configuration.GetConnectionString("ProofingBoxConnection"))
+                .UseSqlServer(configuration.GetConnectionString("ProofingBoxConnection"))
                 .UseLazyLoadingProxies()
                 .Options;
             dc = new ProofingBoxEntities(options);

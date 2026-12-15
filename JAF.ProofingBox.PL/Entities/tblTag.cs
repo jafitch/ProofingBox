@@ -4,7 +4,7 @@ using System.Text;
 
 namespace JAF.ProofingBox.PL.Entities
 {
-    public class tblTag
+    public class tblTag: IEntity
     {
         public Guid Id { get; set; }
         public string Description { get; set; } = string.Empty;

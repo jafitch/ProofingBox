@@ -3,17 +3,17 @@ using System;
 using JAF.ProofingBox.PL.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
 namespace JAF.ProofingBox.PL.Migrations
 {
     [DbContext(typeof(ProofingBoxEntities))]
-    [Migration("20261021053948_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261204015652_initialCreate")]
+    partial class initialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -21,29 +21,29 @@ namespace JAF.ProofingBox.PL.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("ProductVersion", "10.0.12")
-                .HasAnnotation("Relational:MaxIdentifierLength", 63);
+                .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
-            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
             modelBuilder.Entity("JAF.ProofingBox.PL.Entities.tblIngredient", b =>
                 {
                     b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("Category")
-                        .HasColumnType("integer");
+                        .HasColumnType("int");
 
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(100)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(100)");
+                        .HasColumnType("varchar(100)");
 
                     b.Property<double>("PackageCost")
-                        .HasColumnType("double precision");
+                        .HasColumnType("float");
 
                     b.Property<double>("PackageWeight")
-                        .HasColumnType("double precision");
+                        .HasColumnType("float");
 
                     b.HasKey("Id")
                         .HasName("PK_tblIngredient_Id");
@@ -53,7 +53,7 @@ namespace JAF.ProofingBox.PL.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("730948e7-0724-4a72-a29c-fa32ff84cfea"),
+                            Id = new Guid("ce5429d4-eab0-49a9-a192-20d5eb6b2bcf"),
                             Category = 1,
                             Description = "Other flour",
                             PackageCost = 3.0,
@@ -61,7 +61,7 @@ namespace JAF.ProofingBox.PL.Migrations
                         },
                         new
                         {
-                            Id = new Guid("6d80dac2-b513-47aa-a082-de1d2c1e397c"),
+                            Id = new Guid("88d8a0f9-e387-438c-adda-76e48486d62d"),
                             Category = 2,
                             Description = "Other Water",
                             PackageCost = 0.087499999999999994,
@@ -72,34 +72,34 @@ namespace JAF.ProofingBox.PL.Migrations
             modelBuilder.Entity("JAF.ProofingBox.PL.Entities.tblRecipe", b =>
                 {
                     b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("BakeTemperature")
-                        .HasColumnType("integer");
+                        .HasColumnType("int");
 
                     b.Property<int>("BakeTime")
-                        .HasColumnType("integer");
+                        .HasColumnType("int");
 
                     b.Property<int>("BaseYield")
-                        .HasColumnType("integer");
+                        .HasColumnType("int");
 
                     b.Property<double>("BaseYieldWeight")
-                        .HasColumnType("double precision");
+                        .HasColumnType("float");
 
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(250)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(250)");
+                        .HasColumnType("varchar(250)");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(50)");
+                        .HasColumnType("varchar(50)");
 
                     b.Property<int>("ProofTime")
-                        .HasColumnType("integer");
+                        .HasColumnType("int");
 
                     b.HasKey("Id")
                         .HasName("PK_tblRecipe_Id");
@@ -109,7 +109,7 @@ namespace JAF.ProofingBox.PL.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("5a92fbad-c847-4ec6-afc9-00753df7261f"),
+                            Id = new Guid("1dcba673-ecf3-4ed2-966c-091722571735"),
                             BakeTemperature = 450,
                             BakeTime = 50,
                             BaseYield = 1,
@@ -120,7 +120,7 @@ namespace JAF.ProofingBox.PL.Migrations
                         },
                         new
                         {
-                            Id = new Guid("3ccda79e-376f-479f-ac2c-ddeb6a52e543"),
+                            Id = new Guid("a4e687e2-fdf2-4d42-ae26-571703217b19"),
                             BakeTemperature = 450,
                             BakeTime = 50,
                             BaseYield = 20,
@@ -134,19 +134,19 @@ namespace JAF.ProofingBox.PL.Migrations
             modelBuilder.Entity("JAF.ProofingBox.PL.Entities.tblRecipeIngredient", b =>
                 {
                     b.Property<Guid>("RecipeId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("IngredientId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<double>("BakersPercentage")
-                        .HasColumnType("double precision");
+                        .HasColumnType("float");
 
                     b.Property<double>("BaseWeight")
-                        .HasColumnType("double precision");
+                        .HasColumnType("float");
 
                     b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("RecipeId", "IngredientId");
 
@@ -157,38 +157,38 @@ namespace JAF.ProofingBox.PL.Migrations
                     b.HasData(
                         new
                         {
-                            RecipeId = new Guid("5a92fbad-c847-4ec6-afc9-00753df7261f"),
-                            IngredientId = new Guid("730948e7-0724-4a72-a29c-fa32ff84cfea"),
+                            RecipeId = new Guid("1dcba673-ecf3-4ed2-966c-091722571735"),
+                            IngredientId = new Guid("ce5429d4-eab0-49a9-a192-20d5eb6b2bcf"),
                             BakersPercentage = 0.25,
                             BaseWeight = 500.0,
-                            Id = new Guid("5620c3e1-0642-4a54-9cd8-59b5c25b2ba1")
+                            Id = new Guid("93dfb7c2-1b3b-408f-bd4e-db1b23248757")
                         },
                         new
                         {
-                            RecipeId = new Guid("5a92fbad-c847-4ec6-afc9-00753df7261f"),
-                            IngredientId = new Guid("6d80dac2-b513-47aa-a082-de1d2c1e397c"),
+                            RecipeId = new Guid("1dcba673-ecf3-4ed2-966c-091722571735"),
+                            IngredientId = new Guid("88d8a0f9-e387-438c-adda-76e48486d62d"),
                             BakersPercentage = 0.025000000000000001,
                             BaseWeight = 300.0,
-                            Id = new Guid("390bb421-c4ec-49e8-b17a-86efb416e369")
+                            Id = new Guid("bb486238-9f99-4587-acdb-2b5fe25c609a")
                         });
                 });
 
             modelBuilder.Entity("JAF.ProofingBox.PL.Entities.tblRecipeInstruction", b =>
                 {
                     b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Instruction")
                         .IsRequired()
                         .HasMaxLength(500)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(500)");
+                        .HasColumnType("varchar(500)");
 
                     b.Property<Guid>("RecipeId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("StepNumber")
-                        .HasColumnType("integer");
+                        .HasColumnType("int");
 
                     b.HasKey("Id")
                         .HasName("PK_tblRecipeInstruction_Id");
@@ -200,23 +200,23 @@ namespace JAF.ProofingBox.PL.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("a90143ad-5a3a-445a-a1ae-5f82068c7595"),
+                            Id = new Guid("04d89e52-e3a7-4cfa-ba41-78bc77a9eed4"),
                             Instruction = "Mix flour and water.",
-                            RecipeId = new Guid("5a92fbad-c847-4ec6-afc9-00753df7261f"),
+                            RecipeId = new Guid("1dcba673-ecf3-4ed2-966c-091722571735"),
                             StepNumber = 0
                         },
                         new
                         {
-                            Id = new Guid("6665bd74-c330-4cc6-9b00-5e9b396a713d"),
+                            Id = new Guid("2688ca78-f50f-461a-864a-d3cd375f78fe"),
                             Instruction = "Knead the dough.",
-                            RecipeId = new Guid("5a92fbad-c847-4ec6-afc9-00753df7261f"),
+                            RecipeId = new Guid("1dcba673-ecf3-4ed2-966c-091722571735"),
                             StepNumber = 0
                         },
                         new
                         {
-                            Id = new Guid("a4499c06-6a58-469a-95a9-8af1fbe0f09b"),
+                            Id = new Guid("8ea499b6-c875-452d-9c5a-4192f5a00adf"),
                             Instruction = "Other.",
-                            RecipeId = new Guid("3ccda79e-376f-479f-ac2c-ddeb6a52e543"),
+                            RecipeId = new Guid("a4e687e2-fdf2-4d42-ae26-571703217b19"),
                             StepNumber = 0
                         });
                 });
@@ -224,13 +224,13 @@ namespace JAF.ProofingBox.PL.Migrations
             modelBuilder.Entity("JAF.ProofingBox.PL.Entities.tblRecipeTag", b =>
                 {
                     b.Property<Guid>("RecipeId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("TagId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("RecipeId", "TagId");
 
@@ -241,28 +241,28 @@ namespace JAF.ProofingBox.PL.Migrations
                     b.HasData(
                         new
                         {
-                            RecipeId = new Guid("5a92fbad-c847-4ec6-afc9-00753df7261f"),
-                            TagId = new Guid("fa4bab4f-14a0-45e3-8a8f-9569af957fc3"),
-                            Id = new Guid("63497f7d-2d74-48f5-885a-60eb29eb8a05")
+                            RecipeId = new Guid("1dcba673-ecf3-4ed2-966c-091722571735"),
+                            TagId = new Guid("9fe0a111-a21a-491e-b6b2-63406ee03cf9"),
+                            Id = new Guid("28bc8244-8adb-4786-af54-0eece21e5a04")
                         },
                         new
                         {
-                            RecipeId = new Guid("3ccda79e-376f-479f-ac2c-ddeb6a52e543"),
-                            TagId = new Guid("2c38edbc-4159-4417-82c4-02f569eff39e"),
-                            Id = new Guid("6573ce33-db6f-474c-9456-2c4ef133db6b")
+                            RecipeId = new Guid("a4e687e2-fdf2-4d42-ae26-571703217b19"),
+                            TagId = new Guid("735ebfef-84e3-44db-9e0a-0b068a71d64c"),
+                            Id = new Guid("c6e6b5c7-ae2e-4b8d-b6ab-94259696cd04")
                         });
                 });
 
             modelBuilder.Entity("JAF.ProofingBox.PL.Entities.tblTag", b =>
                 {
                     b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(50)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(50)");
+                        .HasColumnType("varchar(50)");
 
                     b.HasKey("Id")
                         .HasName("PK_tblTag_Id");
@@ -272,12 +272,12 @@ namespace JAF.ProofingBox.PL.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("fa4bab4f-14a0-45e3-8a8f-9569af957fc3"),
+                            Id = new Guid("9fe0a111-a21a-491e-b6b2-63406ee03cf9"),
                             Description = "Sourdough"
                         },
                         new
                         {
-                            Id = new Guid("2c38edbc-4159-4417-82c4-02f569eff39e"),
+                            Id = new Guid("735ebfef-84e3-44db-9e0a-0b068a71d64c"),
                             Description = "Other"
                         });
                 });
@@ -285,19 +285,19 @@ namespace JAF.ProofingBox.PL.Migrations
             modelBuilder.Entity("JAF.ProofingBox.PL.Entities.tblUser", b =>
                 {
                     b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Password")
                         .IsRequired()
                         .HasMaxLength(250)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(250)");
+                        .HasColumnType("varchar(250)");
 
                     b.Property<string>("UserName")
                         .IsRequired()
                         .HasMaxLength(50)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(50)");
+                        .HasColumnType("varchar(50)");
 
                     b.HasKey("Id")
                         .HasName("PK_tblUser_Id");
@@ -307,19 +307,19 @@ namespace JAF.ProofingBox.PL.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("b4219247-740b-4078-84de-b2d2f43146c1"),
+                            Id = new Guid("7e8d97eb-5ed0-4d36-b3c6-b79caccdf134"),
                             Password = "k1qPsarxDzffHnPAnswhLcO4qwg=",
                             UserName = "jfitch"
                         },
                         new
                         {
-                            Id = new Guid("0cfa3f42-a56c-4765-a017-51a4526cf9d3"),
+                            Id = new Guid("416fec4a-a3c9-46a0-9f1b-865eed33581a"),
                             Password = "0JQeaNqPOBUf+Gph/Fn3xc+fyqI=",
                             UserName = "Other"
                         },
                         new
                         {
-                            Id = new Guid("5802efc0-7256-4f81-a6fe-4c613e612c23"),
+                            Id = new Guid("42f8c47d-5349-4a17-a7fe-a3f552813446"),
                             Password = "0DPiKuNIrrVmD8IUCuw1hQxNqZc=",
                             UserName = "admin"
                         });
@@ -328,52 +328,52 @@ namespace JAF.ProofingBox.PL.Migrations
             modelBuilder.Entity("JAF.ProofingBox.PL.Entities.tblUserData", b =>
                 {
                     b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Address")
                         .HasMaxLength(250)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(250)");
+                        .HasColumnType("varchar(250)");
 
                     b.Property<string>("City")
                         .HasMaxLength(100)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(100)");
+                        .HasColumnType("varchar(100)");
 
                     b.Property<string>("Email")
                         .HasMaxLength(100)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(100)");
+                        .HasColumnType("varchar(100)");
 
                     b.Property<string>("FirstName")
                         .IsRequired()
                         .HasMaxLength(50)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(50)");
+                        .HasColumnType("varchar(50)");
 
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasMaxLength(250)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(250)");
+                        .HasColumnType("varchar(250)");
 
                     b.Property<string>("Phone")
                         .HasMaxLength(20)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(20)");
+                        .HasColumnType("varchar(20)");
 
                     b.Property<string>("State")
                         .HasMaxLength(50)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(50)");
+                        .HasColumnType("varchar(50)");
 
                     b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("ZipCode")
                         .HasMaxLength(20)
                         .IsUnicode(false)
-                        .HasColumnType("character varying(20)");
+                        .HasColumnType("varchar(20)");
 
                     b.HasKey("Id")
                         .HasName("PK_tblUserData_Id");
@@ -437,7 +437,6 @@ namespace JAF.ProofingBox.PL.Migrations
                     b.HasOne("JAF.ProofingBox.PL.Entities.tblUser", "User")
                         .WithMany("UserData")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_tblUserData_tblUser_UserId");
 

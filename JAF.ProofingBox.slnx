@@ -1,10 +1,13 @@
 <Solution>
   <Project Path="JAF.ProofingBox.API/JAF.ProofingBox.API.csproj" />
   <Project Path="JAF.ProofingBox.BL.Models/JAF.ProofingBox.BL.Models.csproj" />
+  <Project Path="JAF.ProofingBox.BL.Test/JAF.ProofingBox.BL.Test.csproj" Id="8c694145-e216-4326-9a4e-f4a70b3387c3" />
   <Project Path="JAF.ProofingBox.BL/JAF.ProofingBox.BL.csproj" />
+  <Project Path="JAF.ProofingBox.ConsoleUI/JAF.ProofingBox.ConsoleUI.csproj" Id="d47caf56-d8cb-452b-a648-bab203b0db3b" />
   <Project Path="JAF.ProofingBox.Domain/JAF.ProofingBox.Domain.csproj" />
   <Project Path="JAF.ProofingBox.MigrationHandler.http/JAF.ProofingBox.MigrationHandler.http.csproj" />
   <Project Path="JAF.ProofingBox.PL.Test/JAF.ProofingBox.PL.Test.csproj" Id="7ec08712-f165-4fa6-a14a-864a263188f5" />
   <Project Path="JAF.ProofingBox.PL/JAF.ProofingBox.PL.csproj" />
   <Project Path="JAF.ProofingBox.UI/JAF.ProofingBox.UI.csproj" />
+  <Project Path="JAF.Utility/JAF.Utility.csproj" Id="0e2cf3f8-517a-43ce-b31e-03762beae4ce" />
 </Solution>

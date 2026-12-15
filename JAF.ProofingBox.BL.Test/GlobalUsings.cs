@@ -1,0 +1,9 @@
+﻿global using Microsoft.VisualStudio.TestTools.UnitTesting;
+global using JAF.ProofingBox.BL;
+global using JAF.ProofingBox.BL.Models;
+global using Microsoft.EntityFrameworkCore.Storage;
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.EntityFrameworkCore;
+global using JAF.ProofingBox.PL.Data;
+global using JAF.ProofingBox.PL.Entities;
+global using Microsoft.Extensions.Logging;
